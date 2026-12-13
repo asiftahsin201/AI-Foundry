@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Theme tokens from the Figma screens in docs/design: deep purple header,
+   magenta primary buttons, lilac highlights. Contrast checked against
+   WCAG 2.2 AA for text on each background used. */
+@theme {
+  --font-sans: var(--font-inter), "Segoe UI", Arial, Helvetica, sans-serif;
+
+  --color-brand: #3a2163;        /* deep purple: header band, headings */
+  --color-brand-dark: #2a1749;
+  --color-ink: #2d1b4e;          /* heading text */
+  --color-body: #3f3a4d;         /* body text (9.9:1 on white) */
+  --color-muted: #5f5a6e;        /* secondary text (6.4:1 on white) */
+  --color-primary: #a1285e;      /* magenta buttons (6.6:1 with white text) */
+  --color-primary-dark: #861f4d;
+  --color-lilac: #eee9fc;        /* highlight backgrounds */
+  --color-lilac-strong: #ddd3fa;
+  --color-line: #e4e1ec;
+  --color-canvas: #f6f5fa;
+  --color-focus: #c0397a;
+
+  --color-tone-grey-bg: #ebe9f0;   --color-tone-grey-fg: #3d3a46;
+  --color-tone-pink-bg: #fbd6e7;   --color-tone-pink-fg: #7d1c48;
+  --color-tone-lilac-bg: #e4dcfb;  --color-tone-lilac-fg: #3a2163;
+  --color-tone-purple-bg: #3a2163; --color-tone-purple-fg: #ffffff;
+  --color-tone-yellow-bg: #fde9a6; --color-tone-yellow-fg: #5c4100;
+  --color-tone-green-bg: #d3f0e2;  --color-tone-green-fg: #1a5238;
+  --color-tone-red-bg: #fde0de;    --color-tone-red-fg: #8a1c1c;
+  --color-tone-blue-bg: #dbe8fb;   --color-tone-blue-fg: #1e3f73;
+}
+
+html {
+  background: var(--color-canvas);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-body);
+}
+
+/* Shared building blocks. Use these classes instead of repeating long
+   Tailwind strings, so the look stays consistent. */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-white p-6 shadow-[0_1px_2px_rgba(45,27,78,0.04)];
+  }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 text-sm font-semibold text-brand transition-colors hover:bg-lilac focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold text-brand underline-offset-2 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-ink;
+  }
+  .hint {
+    @apply mb-1.5 block text-sm text-muted;
+  }
+  .field-error {
+    @apply mt-1 block text-sm font-semibold text-tone-red-fg;
+  }
+  .input {
+    @apply w-full rounded-lg border border-[#a9a3b8] bg-white px-3 py-2.5 text-base text-ink placeholder:text-[#77718a] focus-visible:border-brand focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-focus aria-[invalid=true]:border-tone-red-fg;
+  }
+  .page-title {
+    @apply text-3xl font-bold tracking-tight text-ink;
+  }
+  .page-lead {
+    @apply mt-1 text-base text-muted;
+  }
+  .section-title {
+    @apply text-xl font-bold text-ink;
+  }
+  .link {
+    @apply font-semibold text-brand underline underline-offset-2 hover:text-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  }
+  .chip {
+    @apply inline-flex min-h-11 items-center rounded-lg bg-lilac px-4 text-sm font-semibold text-brand hover:bg-lilac-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  }
+  .chip-active {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .table-head {
+    @apply border-b border-line text-left text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
