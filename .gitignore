@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Supabase CLI local state (project link, pooler URL)
 supabase/.temp
+
+# Vercel CLI project link
+.vercel
+
+.vercel
+.env*

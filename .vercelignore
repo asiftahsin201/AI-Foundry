@@ -1,0 +1,8 @@
+# Never upload local secrets or tool state to Vercel.
+.env.local
+.env*.local
+.claude
+.mcp.json
+supabase/.temp
+.next
+node_modules
