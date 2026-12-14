@@ -11,6 +11,7 @@ import { ROLE_LABELS, type Role } from "@/lib/types";
 // convenience: pages check the role again and RLS protects the data.
 function navFor(role: Role, unread: number): { workspace: string; items: NavItem[]; newRequest: boolean } {
   const bell: NavItem = { href: "/notifications", label: "Notifications", icon: "bell", badge: unread };
+  const help: NavItem = { href: "/assistant", label: "Ask for help", icon: "chat" };
   switch (role) {
     case "requester":
       return {
@@ -21,6 +22,7 @@ function navFor(role: Role, unread: number): { workspace: string; items: NavItem
           { href: "/my-requests", label: "My requests", icon: "inbox" },
           { href: "/profile", label: "My profile", icon: "user" },
           bell,
+          help,
         ],
       };
     case "project_manager":
@@ -36,6 +38,7 @@ function navFor(role: Role, unread: number): { workspace: string; items: NavItem
           { href: "/foundry/hackathon", label: "Hackathon entry", icon: "users" },
           { href: "/foundry/settings", label: "Settings", icon: "settings" },
           bell,
+          help,
         ],
       };
     case "engineer":
@@ -49,6 +52,7 @@ function navFor(role: Role, unread: number): { workspace: string; items: NavItem
           { href: "/foundry/pipeline", label: "Delivery pipeline", icon: "list" },
           { href: "/foundry/benefits", label: "Benefits", icon: "chart" },
           bell,
+          help,
         ],
       };
     case "panel":
@@ -58,6 +62,7 @@ function navFor(role: Role, unread: number): { workspace: string; items: NavItem
         items: [
           { href: "/foundry/governance", label: "Pipeline summary", icon: "clipboard" },
           { href: "/foundry/benefits", label: "Benefits", icon: "chart" },
+          help,
         ],
       };
   }

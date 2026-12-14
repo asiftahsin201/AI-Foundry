@@ -21,6 +21,8 @@ by hand. Record the hand checks in `docs/TEST_LOG.md` (T06, T17, T35–T37).
 | Charts | Bars are plain HTML with the numbers written next to them, so nothing is only in the picture | 1.1.1 |
 | Sliders (scoring) | Native range inputs with labels and the value shown in text; arrow keys work | 2.1.1 |
 | Motion | Transitions are switched off when the user prefers reduced motion | 2.3.3 (AAA, bonus) |
+| Help assistant | The conversation is a live log (`role="log"`) read out as replies arrive; the question box has a visible label and hint; errors use `role="alert"`; Enter sends and Shift+Enter adds a line; suggested questions are real buttons | 4.1.3, 2.1.1, 3.3.2 |
+| Idea coach | A labelled section with a normal button; suggestions appear in a polite live region and never change the form | 4.1.3, 3.3.5 |
 | Plain language | Short sentences, UK English, statuses in plain words (e.g. "Needs your reply") | 3.1.5 (AAA, bonus) |
 
 ## Still to check by hand (team)

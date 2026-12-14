@@ -25,6 +25,8 @@ Built with Next.js 15, TypeScript, Tailwind CSS v4 and Supabase; hosted on Verce
 | One-minute governance summary (read-only) | Panel | `/foundry/governance` |
 | Hackathon mode: add several ideas at once | Project Manager | `/foundry/hackathon` |
 | Settings: stage names, weights, bands, categories, thresholds | Project Manager | `/foundry/settings` |
+| Help assistant: questions about using the platform (Gemini, or the built-in guide without a key) | Everyone | `/assistant` ("Ask for help") |
+| Idea coach: suggestions on a draft request before it is submitted | Requester | `/requests/new` |
 
 ## Quick start: demo mode (no database, 2 minutes)
 
@@ -101,11 +103,15 @@ prototype uses Supabase email sign-in with fictional accounts instead.
 
 ## Live link (Vercel)
 
+Live: https://ai-foundry-rho.vercel.app (Vercel project `ai-foundry`, connected to the Supabase project).
+
 1. Push the repo to GitHub.
 2. vercel.com → sign in with GitHub → Add New → Project → import the repo.
 3. Environment Variables: add `NEXT_PUBLIC_SUPABASE_URL`,
    `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS=true` and
    `DEMO_PASSWORD` (the one-click demo buttons need it on the server).
+   Optional: `GEMINI_API_KEY` and `GEMINI_MODEL` to switch the help assistant
+   to AI (see `.env.example`).
    **Do not add the service role key.** Turn the demo buttons off
    (`NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS=false`) for anything public.
 4. Deploy. Every push to `main` redeploys; every pull request gets a preview link.
@@ -113,7 +119,7 @@ prototype uses Supabase email sign-in with fictional accounts instead.
 ## Checks
 
 ```bash
-npm test            # unit tests: workflow, scoring, benefits, intake, access rules
+npm test            # unit tests: workflow, scoring, benefits, intake, access rules, assistant safety
 npm run typecheck
 npm run lint
 npm run build

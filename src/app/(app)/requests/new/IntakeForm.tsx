@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitIntake, type IntakeState } from "@/app/actions";
 import Field, { describedBy } from "@/components/Field";
+import IdeaCoach from "./IdeaCoach";
 import { FREQUENCIES, SU_TEAMS, YES_NO_UNSURE } from "@/lib/types";
 import type { IntakeValues } from "@/lib/workflow";
 
@@ -213,6 +214,8 @@ export default function IntakeForm({ defaultTeam, statusLabels }: { defaultTeam:
         />
         <input type="hidden" name="attachment_name" value={fileName} />
       </Field>
+
+      <IdeaCoach />
 
       <p className="rounded-xl bg-tone-yellow-bg p-4 text-sm text-tone-yellow-fg">
         <strong>Prototype:</strong> use made-up examples only. Never enter real student names, advice cases, membership

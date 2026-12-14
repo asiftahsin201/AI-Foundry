@@ -110,6 +110,15 @@ that file. **Done** means built and tested (see `docs/TEST_LOG.md`).
 | GitHub history from several members, tagged releases | Not done | Folder is not yet a git repository; see suggested commits in the hand-over |
 | Demo script for the 8-minute video | Done | `docs/DEMO_SCRIPT.md` |
 
+## Extra beyond the requirements
+
+| Feature | Status | Where / notes |
+|---|---|---|
+| Help assistant ("Ask for help") for every role | Done | `/assistant`. Answers from the built-in guide; uses Google Gemini when `GEMINI_API_KEY` and `GEMINI_MODEL` are set. Not in REQUIREMENTS.md: confirm with the client and tutor that it is welcome |
+| Idea coach on the New request form | Done | Suggests what to add to a draft; never changes or submits the form |
+| Personal data never sent to the AI | Done | `src/lib/assistant/safety.ts` blocks emails, phone and student numbers, NI numbers, postcodes and card numbers; unit tested |
+| Gemini free tier and data use | Team decision | The free tier may let Google use what is sent. Acceptable here because only test data is used and personal data is blocked; state this in the report |
+
 ## Team decisions to confirm with the client
 
 Each is set to the default in `REQUIREMENTS.md` and can be changed without code

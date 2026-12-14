@@ -44,7 +44,7 @@ Clubs and Societies, Volunteering, Elections, the SU shop and so on).
 
 ```bash
 npm run dev        # local site at http://localhost:3000
-npm test           # unit tests (node:test via tsx): workflow, scoring, benefits, intake, access
+npm test           # unit tests (node:test via tsx): workflow, scoring, benefits, intake, access, assistant
 npm run seed       # create demo users + fictional data (needs .env.local)
 npm run seed -- --reset   # wipe requests and re-seed
 npm run typecheck
@@ -88,7 +88,13 @@ src/app/(app)/           signed-in layout: Sidebar + TopBar
                          delivery (gates), notes, BenefitForm
   foundry/               dashboard, queue, pipeline, my-work, benefits (+ CSV export),
                          governance (panel), hackathon, settings (PM)
+  assistant/             "Ask for help" page (AssistantChat), every role
+  requests/new/IdeaCoach idea coach on the intake form
 src/app/api/similar      duplicate hint for the intake form
+src/app/api/assistant    help assistant + idea coach (signed-in only, never reads request data)
+src/lib/assistant/       guide.ts (help text + fixed answers), safety.ts (personal-data block,
+                         message checks, per-user limit), coach.ts (draft checklist + AI
+                         instructions), gemini.ts (Gemini call by fetch, server only)
 src/components/          Sidebar, TopBar, StatusBadge, Badge, Notice, Timeline, Field, Charts, ...
 ```
 
@@ -147,3 +153,14 @@ src/components/          Sidebar, TopBar, StatusBadge, Badge, Notice, Timeline, 
 - Result added to `docs/TEST_LOG.md`.
 - `npm test`, typecheck, lint and build pass; works by keyboard; no real data.
 - Committed with the Jira key and pushed; deployed preview checked on Vercel.
+
+## Help assistant (optional AI)
+
+- Turned on by `GEMINI_API_KEY` + `GEMINI_MODEL` (server-only env vars). Without
+  them, or when a call fails or hits the free quota, it falls back to the fixed
+  answers in `guide.ts` / the checklist in `coach.ts`.
+- It only knows the guide (filtered by role: requesters don't get scoring rules)
+  or the draft being typed. It never reads requests, scores or other database data.
+- `safety.ts` blocks anything that looks like personal data before it is sent,
+  checks every message in the conversation, and limits each user to 20 requests
+  in 10 minutes. Keep these rules when changing the assistant.
